@@ -1,26 +1,88 @@
 @import "tailwindcss";
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;900&display=swap');
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  /* Page backgrounds — Figma: #0b1326 */
+  --color-background: #0b1326;
+  --color-navbar-bg: #0b1326;
+  --color-footer-bg: #0b1326;
+  --color-dark-card: #131b2e;
+  --color-input: #2d3449;
+
+  /* Glass surfaces — Figma: white 5% */
+  --color-surface: rgba(255 255 255 / 0.05);
+  --color-surface-hover: rgba(255 255 255 / 0.08);
+
+  /* Borders — Figma: #3e484f at 20% */
+  --color-border: rgba(62 72 79 / 0.20);
+  --color-border-subtle: rgba(255 255 255 / 0.05);
+
+  /* Accent — Figma: #38bdf8 */
+  --color-accent: #38bdf8;
+  --color-accent-light: #8ed5ff;
+
+  /* Text — Figma exact */
+  --color-text-primary: #dae2fd;
+  --color-text-secondary: #bdc8d1;
+  --color-text-muted: #94a3b8;
+  --color-text-disabled: #64748b;
+
+  /* Semáforo — Figma exact */
+  --color-seguro-bg: #00b55d;
+  --color-seguro-text: #003919;
+  --color-precaucion-bg: rgba(255 188 186 / 0.20);
+  --color-precaucion-text: #facc15;
+  --color-riesgo-bg: #ef4444;
+  --color-riesgo-text: #ffffff;
+
+  /* Ambient glows */
+  --color-glow-blue: #8ed5ff;
+  --color-glow-green: #4de082;
+  --color-glow-pink: #ffbcba;
+
+  /* Fonts */
+  --font-brand: 'Manrope', sans-serif;
+  --font-sans: 'Inter', sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* Glassmorphism — Figma: white 5%, blur 20px, #3e484f border at 20% */
+.glass {
+  background: var(--color-surface);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.glass-hover {
+  background: var(--color-surface-hover);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--color-border-subtle);
+  border-radius: 1rem;
+}
+
+/* Ambient glow decorative elements */
+.glow-blue {
+  background: var(--color-glow-blue);
+  opacity: 0.10;
+  filter: blur(120px);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.glow-green {
+  background: var(--color-glow-green);
+  opacity: 0.05;
+  filter: blur(100px);
+  border-radius: 9999px;
+  pointer-events: none;
+}
+
+.glow-pink {
+  background: var(--color-glow-pink);
+  opacity: 0.10;
+  filter: blur(120px);
+  border-radius: 9999px;
+  pointer-events: none;
 }
