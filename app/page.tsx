@@ -1,65 +1,87 @@
-import Image from "next/image";
+import { Navbar } from '../components/Navbar'
+import { ReportCard } from '../components/ReportCard'
+import { ZoneRanking } from '../components/ZoneRanking'
+import { connectDB } from '../lib/db'
+import Report from '../models/Report'
 
-export default function Home() {
+export default async function HomePage() {
+  await connectDB()
+
+  const recent = await Report.find()
+    .sort({ createdAt: -1 })
+    .limit(10)
+    .lean()
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
+    <div className="min-h-screen relative overflow-hidden">
+      <div className="glow-blue absolute -top-40 -right-40 w-[600px] h-[600px]" />
+      <div className="glow-green absolute bottom-40 left-20 w-96 h-96" />
+
+      <Navbar />
+
+      <main className="max-w-4xl mx-auto px-6 py-16 space-y-16 relative z-10">
+
+        {/* Hero */}
+        <section className="text-center space-y-6">
+          <div
+            className="inline-flex items-center gap-2 px-4 py-2 rounded-full glass"
+            style={{ fontFamily: 'var(--font-brand)', fontWeight: 700, fontSize: '12px', color: '#8ed5ff' }}
+          >
+            📍 Ciudad Actual: Puebla
+          </div>
+          <h1 style={{ fontFamily: 'var(--font-brand)', fontWeight: 800, fontSize: 'clamp(2.5rem, 5vw, 3.75rem)', color: '#dae2fd', lineHeight: 1.1 }}>
+            Tu ciudad,{' '}
+            <span style={{ color: '#38bdf8' }}>protegida.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p style={{ fontFamily: 'var(--font-sans)', fontSize: '18px', color: '#bdc8d1', maxWidth: '40rem', margin: '0 auto' }}>
+            Consulta y reporta zonas de riesgo en tiempo real. Ayuda a tu comunidad a mantenerse segura.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
+
+          <div className="glass-hover flex items-center gap-3 px-4 py-3 rounded-2xl max-w-lg mx-auto">
+            <span className="text-[#94a3b8]">🔍</span>
+            <input
+              type="text"
+              placeholder="Buscar colonias o zonas..."
+              className="flex-1 bg-transparent focus:outline-none"
+              style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', color: '#dae2fd' }}
             />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+          </div>
+        </section>
+
+        {/* Feed */}
+        <section>
+          <h2 style={{ fontFamily: 'var(--font-brand)', fontWeight: 700, fontSize: '24px', color: '#dae2fd', marginBottom: '1rem' }}>
+            Reportes Recientes
+          </h2>
+          <div className="space-y-3">
+            {recent.map((r) => (
+              <ReportCard key={r._id.toString()} report={r as any} />
+            ))}
+            {recent.length === 0 && (
+              <div className="glass py-12 text-center">
+                <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: '#64748b' }}>
+                  Sin reportes aún. ¡Sé el primero en contribuir!
+                </p>
+              </div>
+            )}
+          </div>
+        </section>
+
+        <ZoneRanking zones={[]} />
+
       </main>
+
+      <footer
+        className="mt-16 py-8 px-6 text-center"
+        style={{ borderTop: '1px solid rgba(255,255,255,0.05)', background: '#0b1326' }}
+      >
+        <p style={{ fontFamily: 'var(--font-brand)', fontWeight: 700, fontSize: '20px', color: '#e2e8f0', marginBottom: '0.5rem' }}>
+          SafeZone
+        </p>
+        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '14px', color: '#94a3b8' }}>
+          © 2026 SafeZone. The Digital Guardian.
+        </p>
+      </footer>
     </div>
-  );
+  )
 }
