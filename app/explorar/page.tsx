@@ -24,7 +24,7 @@ type ZoneAgg = {
 async function getZoneData(
   filter: FilterValue,
   q: string
-): Promise<{ zones: ZoneAgg[]; globalScore: number }> {
+): Promise<{ zones: ZoneAgg[] }> {
   await connectDB()
 
   const matchStage: Record<string, unknown> = {}
@@ -61,12 +61,26 @@ async function getZoneData(
     }
   })
 
-  const globalScore =
-    zones.length > 0
-      ? Math.round((zones.reduce((acc, z) => acc + z.score, 0) / zones.length) * 10)
-      : 100
+  return { zones }
+}
 
-  return { zones, globalScore }
+async function getGlobalScore(): Promise<number> {
+  await connectDB()
+  const agg = await Report.aggregate([
+    {
+      $group: {
+        _id: '$zone',
+        riskLevels: { $push: '$riskLevel' },
+      },
+    },
+  ])
+  if (agg.length === 0) return 100
+  const scores = agg.map((z) =>
+    calculateSafetyScore(
+      (z.riskLevels as RiskLevel[]).map((r) => ({ riskLevel: r }))
+    )
+  )
+  return Math.round((scores.reduce((a, s) => a + s, 0) / scores.length) * 10)
 }
 
 function timeAgo(date: Date): string {
@@ -93,9 +107,12 @@ export default async function ExplorarPage({ searchParams }: Props) {
   let fetchError = false
 
   try {
-    const data = await getZoneData(filter, q)
+    const [data, trueGlobalScore] = await Promise.all([
+      getZoneData(filter, q),
+      getGlobalScore(),
+    ])
     zones = data.zones
-    globalScore = data.globalScore
+    globalScore = trueGlobalScore
   } catch (error) {
     console.error('Error fetching zone data:', error)
     fetchError = true

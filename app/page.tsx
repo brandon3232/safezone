@@ -9,13 +9,20 @@ import Link from 'next/link'
 import type { Types } from 'mongoose'
 import type { RiskLevel } from '../models/Report'
 
-export default async function HomePage() {
+type Props = { searchParams: Promise<{ zone?: string }> }
+
+export default async function HomePage({ searchParams }: Props) {
+  const { zone: rawZone } = await searchParams
+  const zone = typeof rawZone === 'string' ? rawZone.trim().slice(0, 100) : ''
+
   let recent: (IReport & { _id: string })[] = []
   let topZones: { zone: string; score: number; reportCount: number }[] = []
 
   try {
     await connectDB()
-    const docs = await Report.find()
+    const docs = await Report.find(
+      zone ? { zone: { $regex: zone, $options: 'i' } } : {}
+    )
       .sort({ createdAt: -1, _id: -1 })
       .limit(4)
       .lean()
@@ -71,7 +78,7 @@ export default async function HomePage() {
 
           {/* Left Column (Span 8) */}
           <div className="lg:col-span-8 space-y-12">
-            <RecentReportsSearch reports={recent} />
+            <RecentReportsSearch reports={recent} zone={zone} />
             <ZoneRanking zones={topZones} />
           </div>
 

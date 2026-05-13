@@ -29,90 +29,62 @@ export function ReportForm() {
     })
   }
 
-  const labelStyle = {
-    fontFamily: 'var(--font-brand)',
-    fontWeight: 600,
-    fontSize: '14px',
-    color: '#dae2fd',
-  }
-
-  const inputStyle = {
-    background: 'rgba(45, 52, 73, 0.50)',
-    border: '1px solid rgba(255,255,255,0.15)',
-    borderRadius: '16px',
-    color: '#dae2fd',
-    fontFamily: 'var(--font-sans)',
-    fontSize: '16px',
-  }
-
   return (
     <form
       ref={formRef}
       action={handleSubmit}
-      className="glass p-8 space-y-5 max-w-2xl mx-auto"
-      style={{ borderRadius: '16px' }}
+      className="glass p-8 space-y-5 max-w-2xl mx-auto rounded-2xl"
     >
       <div>
-        <h2 style={{ fontFamily: 'var(--font-brand)', fontWeight: 800, fontSize: '36px', color: '#ffffff' }}>
+        <h2 className="font-brand font-extrabold text-4xl text-white">
           Reportar un Incidente o Zona
         </h2>
-        <p style={{ fontFamily: 'var(--font-sans)', fontSize: '16px', color: '#bdc8d1', marginTop: '8px' }}>
+        <p className="font-sans text-base text-text-secondary mt-2">
           Ayuda a tu comunidad informando sobre zonas de riesgo o seguridad.
         </p>
       </div>
 
       {success && (
-        <p className="text-sm px-3 py-2 rounded-lg" style={{ color: '#00b55d', background: 'rgba(0,181,93,0.10)' }}>
+        <p className="text-sm px-3 py-2 rounded-lg text-seguro-bg bg-seguro-bg/10 font-sans">
           Reporte enviado con éxito.
         </p>
       )}
       {error && (
-        <p className="text-sm px-3 py-2 rounded-lg" style={{ color: '#ef4444', background: 'rgba(239,68,68,0.10)' }}>
+        <p className="text-sm px-3 py-2 rounded-lg text-riesgo-bg bg-riesgo-bg/10 font-sans">
           {error}
         </p>
       )}
 
       <div className="space-y-1.5">
-        <label className="block" style={labelStyle}>Título</label>
+        <label className="block font-brand font-semibold text-sm text-text-primary">Nombre de la zona o colonia</label>
         <input
-          name="title"
+          name="zone"
           required
-          maxLength={120}
-          placeholder="Describe brevemente el incidente"
-          className="w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#38bdf8]"
-          style={{ ...inputStyle, height: '55px' }}
+          maxLength={100}
+          placeholder="Ej. Colonia La Paz, Centro Histórico..."
+          className="w-full h-[55px] px-4 py-3 bg-input/50 border border-white/15 rounded-2xl text-text-primary font-sans text-base focus:outline-none focus:ring-2 focus:ring-accent"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="block" style={labelStyle}>Descripción</label>
+        <label className="block font-brand font-semibold text-sm text-text-primary">Descripción del incidente o situación</label>
         <textarea
           name="description"
           required
           maxLength={1000}
           rows={4}
-          placeholder="Detalles del incidente..."
-          className="w-full px-4 py-3 focus:outline-none focus:ring-2 focus:ring-[#38bdf8] resize-none"
-          style={{ ...inputStyle, borderRadius: '16px' }}
+          placeholder="Describe brevemente lo ocurrido o la situación de la zona..."
+          className="w-full px-4 py-3 bg-input/50 border border-white/15 rounded-2xl text-text-primary font-sans text-base focus:outline-none focus:ring-2 focus:ring-accent resize-none"
         />
       </div>
 
       <div className="space-y-1.5">
-        <label className="block" style={labelStyle}>Nivel de riesgo</label>
+        <label className="block font-brand font-semibold text-sm text-text-primary">Nivel de riesgo</label>
         <div className="flex gap-3">
           {(['Seguro', 'Precaución', 'Riesgo'] as const).map((level) => (
             <label key={level} className="flex-1 cursor-pointer">
               <input type="radio" name="riskLevel" value={level} required className="sr-only peer" />
-              <div
-                className="text-center py-3 rounded-2xl border transition-all peer-checked:ring-2 peer-checked:ring-[#38bdf8]"
-                style={{
-                  fontFamily: 'var(--font-sans)',
-                  fontSize: '14px',
-                  color: '#bdc8d1',
-                  background: 'rgba(255,255,255,0.05)',
-                  border: '1px solid rgba(255,255,255,0.10)',
-                }}
-              >
+              <div className="text-center py-3 rounded-2xl border border-white/10 bg-white/5 font-sans text-sm text-text-secondary transition-all peer-checked:ring-2 peer-checked:ring-accent peer-checked:border-accent">
                 {level === 'Seguro' ? '🟢' : level === 'Precaución' ? '🟡' : '🔴'} {level}
               </div>
             </label>
@@ -121,16 +93,16 @@ export function ReportForm() {
       </div>
 
       <div className="space-y-1.5">
-        <label className="block" style={labelStyle}>Imagen (opcional)</label>
+        <label className="block font-brand font-semibold text-sm text-text-primary">Imagen (opcional)</label>
         <input
           name="image"
           type="file"
           accept="image/*"
-          className="w-full text-sm text-[#94a3b8] file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-white/10 file:text-[#bdc8d1] hover:file:bg-white/20"
+          className="w-full text-sm text-text-muted file:mr-3 file:py-1 file:px-3 file:rounded-full file:border-0 file:bg-white/10 file:text-text-secondary hover:file:bg-white/20 file:font-sans font-sans"
         />
       </div>
 
-      <p className="text-xs flex items-center gap-1" style={{ color: '#64748b', fontFamily: 'var(--font-sans)' }}>
+      <p className="text-xs text-text-disabled font-sans flex items-center gap-1">
         <span>📍</span>
         <span>Ubicación: {lat.toFixed(5)}°, {lng.toFixed(5)}° (desde el mapa del explorador)</span>
       </p>
@@ -138,14 +110,7 @@ export function ReportForm() {
       <button
         type="submit"
         disabled={isPending}
-        className="w-full py-4 rounded-2xl disabled:opacity-50 transition-opacity hover:opacity-90 uppercase tracking-wide"
-        style={{
-          background: 'linear-gradient(135deg, #38bdf8, #0ea5e9)',
-          color: '#001e2c',
-          fontFamily: 'var(--font-sans)',
-          fontWeight: 900,
-          fontSize: '16px',
-        }}
+        className="w-full py-4 rounded-2xl disabled:opacity-50 transition-opacity hover:opacity-90 uppercase tracking-wide bg-linear-to-br from-accent to-accent-blue text-accent-contrast font-sans font-black text-base shadow-lg"
       >
         {isPending ? 'Enviando...' : 'Reportar una Zona'}
       </button>

@@ -1,5 +1,5 @@
-@import "tailwindcss";
 @import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;900&display=swap');
+@import "tailwindcss";
 @import "tw-animate-css";
 @import "shadcn/tailwind.css";
 
@@ -10,8 +10,13 @@
   --color-background: #0b1326;
   --color-navbar-bg: #0b1326;
   --color-footer-bg: #0b1326;
+
+  /* Card & Surface backgrounds */
   --color-dark-card: #131b2e;
+  --color-card-active: #222a3d;
+  --color-card-active-hover: #2c364e;
   --color-input: #2d3449;
+  --color-input-hover: #3d455c;
 
   /* Glass surfaces — Figma: white 5% */
   --color-surface: rgba(255 255 255 / 0.05);
@@ -23,13 +28,18 @@
 
   /* Accent — Figma: #38bdf8 */
   --color-accent: #38bdf8;
+  --color-accent-contrast: #001e2c;
   --color-accent-light: #8ed5ff;
+  --color-accent-blue: #0ea5e9;
+  --color-accent-green: #4de082;
+  --color-accent-pink: #ff8e8e;
 
   /* Text — Figma exact */
   --color-text-primary: #dae2fd;
   --color-text-secondary: #bdc8d1;
   --color-text-muted: #94a3b8;
   --color-text-disabled: #64748b;
+  --color-text-title: #e2e8f0;
 
   /* Semáforo — Figma exact */
   --color-seguro-bg: #00b55d;

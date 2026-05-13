@@ -29,7 +29,7 @@ export function ZoneFilterControls({ filter, q }: Props) {
     e.preventDefault()
     const data = new FormData(e.currentTarget)
     const newQ = (data.get('q') as string).trim().slice(0, 100)
-    router.push(buildFilterHref(filter, newQ))
+    router.push(buildFilterHref(filter, newQ), { scroll: false })
   }
 
   return (
@@ -39,6 +39,7 @@ export function ZoneFilterControls({ filter, q }: Props) {
           <Link
             key={f}
             href={buildFilterHref(f, q)}
+            scroll={false}
             className={`px-6 py-2 rounded-full font-medium text-sm transition-colors whitespace-nowrap ${
               f === filter
                 ? 'bg-accent text-accent-contrast font-bold'

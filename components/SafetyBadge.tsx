@@ -1,16 +1,15 @@
 import type { RiskLevel } from '../models/Report'
 
 const STYLES: Record<RiskLevel, string> = {
-  Seguro:     'bg-[#00b55d] text-[#003919]',
-  Precaución: 'bg-[rgba(255,188,186,0.20)] text-[#facc15]',
-  Riesgo:     'bg-[#ef4444] text-white',
+  Seguro:     'bg-seguro-bg text-seguro-text',
+  Precaución: 'bg-precaucion-bg text-precaucion-text',
+  Riesgo:     'bg-riesgo-bg text-riesgo-text',
 }
 
 export function SafetyBadge({ level }: { level: RiskLevel }) {
   return (
     <span
-      className={`px-2.5 py-0.5 rounded-full text-[10px] font-bold shrink-0 ${STYLES[level]}`}
-      style={{ fontFamily: 'var(--font-sans)' }}
+      className={`px-3 py-1 rounded-full text-xs font-medium tracking-wide uppercase shrink-0 font-sans ${STYLES[level]}`}
     >
       {level}
     </span>

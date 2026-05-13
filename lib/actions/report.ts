@@ -13,14 +13,14 @@ export async function createReport(
   const { userId } = await auth()
   if (!userId) return { ok: false, error: 'No autenticado' }
 
-  const title = formData.get('title') as string
+  const zone = formData.get('zone') as string
   const description = formData.get('description') as string
   const riskLevel = formData.get('riskLevel') as RiskLevel
   const lng = parseFloat(formData.get('lng') as string)
   const lat = parseFloat(formData.get('lat') as string)
   const imageFile = formData.get('image') as File | null
 
-  if (!title || !description || !riskLevel || isNaN(lng) || isNaN(lat)) {
+  if (!zone || !description || !riskLevel || isNaN(lng) || isNaN(lat)) {
     return { ok: false, error: 'Campos requeridos faltantes' }
   }
 
@@ -38,9 +38,11 @@ export async function createReport(
   await connectDB()
 
   await Report.create({
-    title,
+    title: zone,
+    zone,
     description,
     riskLevel,
+    status: 'verified',
     authorId: userId,
     imageUrl,
     location: { type: 'Point', coordinates: [lng, lat] },

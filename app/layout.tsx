@@ -24,7 +24,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <ClerkProvider>
       <html lang="es" className={`${manrope.variable} ${inter.variable} h-full`}>
-        <body className="min-h-full bg-[#0b1326] text-[#dae2fd] antialiased">
+        <body className="min-h-full bg-background text-text-primary antialiased">
           {children}
         </body>
       </html>

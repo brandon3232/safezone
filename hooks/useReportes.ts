@@ -7,13 +7,10 @@ import type { IReport } from '../models/Report'
 const fetcher = (url: string) => fetch(url).then((r) => r.json())
 
 export function useReportes() {
-  const { center, filters } = useMapStore()
-  const [lng, lat] = center
-
-  const params = new URLSearchParams({ lng: lng.toString(), lat: lat.toString() })
+  const { filters } = useMapStore()
 
   const { data, error, isLoading } = useSWR(
-    `/api/reportes?${params}`,
+    '/api/reportes',
     fetcher,
     { refreshInterval: 30_000 }
   )
